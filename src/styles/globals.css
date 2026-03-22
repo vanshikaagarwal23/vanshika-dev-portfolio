@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+
+  /* 🎨 Cyan + Lime Theme */
+  --primary: #22d3ee; /* cyan-400 */
+  --primary-foreground: #0f172a;
+
+  --secondary: #4ade80; /* green transition */
+  --secondary-foreground: #0f172a;
+
+  --accent: #a3e635; /* lime-400 */
+  --accent-foreground: #0f172a;
+
+  --muted: #475569;
+  --muted-foreground: #cbd5e1;
+
+  --destructive: #06b6d4; /* cyan-500 instead of red */
+  --destructive-foreground: #fef2f2;
+
+  --border: #334155;
+  --input: #1e293b;
+
+  --ring: #22d3ee;
+
+  /* Charts aligned */
+  --chart-1: #22d3ee;
+  --chart-2: #4ade80;
+  --chart-3: #a3e635;
+  --chart-4: #06b6d4;
+  --chart-5: #84cc16;
+
+  --radius: 0.5rem;
+
+  /* Sidebar */
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #22d3ee;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #4ade80;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #334155;
+  --sidebar-ring: #22d3ee;
+}
+
+/* Dark mode same theme (consistent) */
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+
+  --primary: #22d3ee;
+  --secondary: #4ade80;
+  --accent: #a3e635;
+
+  --destructive: #06b6d4;
+
+  --ring: #22d3ee;
+
+  --chart-1: #22d3ee;
+  --chart-2: #4ade80;
+  --chart-3: #a3e635;
+
+  --sidebar-primary: #22d3ee;
+  --sidebar-accent: #4ade80;
+  --sidebar-ring: #22d3ee;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+
+    /* 🔥 Cyan-Lime Background Glow */
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(34, 211, 238, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(74, 222, 128, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 40% -20%, rgba(163, 230, 53, 0.05) 0%, transparent 40%);
+    
+    background-attachment: fixed;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-pretty font-black tracking-tight;
+  }
+
+  a, button {
+    @apply transition-all duration-200;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer components {
+
+  /* Glass Cards */
+  .glass-card {
+    @apply bg-slate-900/40 border border-slate-800/60 backdrop-blur-sm rounded-xl;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply text-transparent bg-gradient-to-r from-cyan-400 via-cyan-300 to-lime-400 bg-clip-text;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg bg-gradient-to-r from-cyan-400 to-lime-400 text-slate-950 font-semibold hover:from-cyan-500 hover:to-lime-500 transition-all duration-200 transform hover:scale-105;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg border border-slate-700 text-slate-300 font-semibold hover:bg-slate-800/50 hover:border-cyan-400 transition-all duration-200;
+  }
+}
